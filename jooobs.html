@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F1 2025 Apex Fan Hub</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Use Inter font -->
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .text-f1-red { color: #E10600; }
+        .bg-f1-dark { background-color: #1a1a1a; }
+        .border-f1-red { border-color: #E10600; }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #111; }
+        ::-webkit-scrollbar-thumb { background: #555; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #E10600; }
+
+        /* Keyframes for dramatic pulse animation */
+        @keyframes pulse-red {
+            0%, 100% {
+                text-shadow: 0 0 5px rgba(225, 6, 0, 0.5), 0 0 10px rgba(225, 6, 0, 0.2);
+                transform: scale(1.0);
+            }
+            50% {
+                text-shadow: 0 0 10px #E10600, 0 0 20px rgba(225, 6, 0, 0.8);
+                transform: scale(1.02);
+            }
+        }
+        .countdown-pulse {
+            animation: pulse-red 1.5s infinite ease-in-out;
+        }
+
+        /* Hover animation for news cards */
+        .news-card-hover {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .news-card-hover:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(225, 6, 0, 0.2);
+        }
+
+        /* Team Card Animation */
+        .team-card {
+            transition: all 0.3s ease;
+        }
+        .team-card:hover {
+            box-shadow: 0 0 15px rgba(225, 6, 0, 0.5);
+            transform: scale(1.02);
+        }
+        .details-enter {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease-out, opacity 0.5s ease-out;
+        }
+        .details-enter.active {
+            max-height: 500px; /* Sufficiently large value */
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-f1-dark/95 backdrop-blur-sm shadow-xl border-b border-f1-red/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-2xl font-extrabold tracking-widest text-f1-red transition duration-300 hover:text-white">APEX FAN HUB <span class="text-sm text-gray-400">2025</span></a>
+                <div class="hidden sm:ml-6 sm:flex sm:space-x-8">
+                    <a href="#news" class="nav-link">News</a>
+                    <a href="#standings" class="nav-link">Standings</a>
+                    <a href="#teams" class="nav-link">Teams</a>
+                    <a href="#calendar" class="nav-link">Calendar & Results</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section & Countdown -->
+    <header class="bg-gray-800 py-20 text-center border-b-4 border-f1-red/80">
+        <div class="max-w-4xl mx-auto px-4">
+            <h1 class="text-5xl md:text-7xl font-black mb-6 tracking-tight animate-fade-in">
+                F1 2025: The Ultimate Title Showdown
+            </h1>
+            <p class="text-xl text-gray-400 mb-10">
+                The season heats up after a thrilling US Grand Prix!
+            </p>
+
+            <div class="countdown-pulse p-6 bg-f1-red/10 border border-f1-red/50 rounded-xl shadow-2xl">
+                <h2 class="text-2xl font-bold text-f1-red uppercase tracking-widest mb-3">Next Grand Prix: Mexico City</h2>
+                <div id="countdown" class="flex justify-center space-x-4 md:space-x-8">
+                    <div class="countdown-item">
+                        <span id="days" class="text-4xl md:text-6xl font-extrabold text-white block">00</span>
+                        <span class="text-sm uppercase text-gray-400 tracking-wider">Days</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="hours" class="text-4xl md:text-6xl font-extrabold text-white block">00</span>
+                        <span class="text-sm uppercase text-gray-400 tracking-wider">Hours</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="minutes" class="text-4xl md:text-6xl font-extrabold text-white block">00</span>
+                        <span class="text-sm uppercase text-gray-400 tracking-wider">Minutes</span>
+                    </div>
+                    <div class="countdown-item">
+                        <span id="seconds" class="text-4xl md:text-6xl font-extrabold text-white block">00</span>
+                        <span class="text-sm uppercase text-gray-400 tracking-wider">Seconds</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+
+        <!-- News Section -->
+        <section id="news" class="mb-16">
+            <h2 class="section-title text-f1-red">Latest Headlines & Deep Dives</h2>
+            <p class="text-gray-400 mb-10 text-lg">Analysis and news from the paddock following the dramatic conclusion of the US Grand Prix.</p>
+            
+            <div id="news-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- News Cards will be dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- Standings Section -->
+        <section id="standings" class="mb-16">
+            <h2 class="section-title text-f1-red">2025 Championship Standings</h2>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                
+                <!-- Drivers' Championship -->
+                <div id="drivers-standings-section" class="bg-gray-800 rounded-xl p-6 shadow-2xl border border-gray-700">
+                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-f1-red/50 pb-3">Drivers' Championship</h3>
+                    <div id="drivers-standings-table">
+                        <!-- Drivers Table will be dynamically injected here -->
+                    </div>
+                </div>
+
+                <!-- Constructors' Championship -->
+                <div id="constructors-standings-section" class="bg-gray-800 rounded-xl p-6 shadow-2xl border border-gray-700">
+                    <h3 class="text-3xl font-bold text-white mb-6 border-b border-f1-red/50 pb-3">Constructors' Championship</h3>
+                    <div id="constructors-standings-table">
+                        <!-- Constructors Table will be dynamically injected here -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Teams Section -->
+        <section id="teams" class="mb-16">
+            <h2 class="section-title text-f1-red">Formula 1 Teams 2025</h2>
+            <p class="text-gray-400 mb-10 text-lg">Click on any team to explore their rich history and 2025 driver line-up.</p>
+            <div id="teams-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6">
+                <!-- Team Cards will be dynamically injected here -->
+            </div>
+        </section>
+
+        <!-- Calendar and Results Section -->
+        <section id="calendar" class="mb-16">
+            <h2 class="section-title text-f1-red">Race Calendar & Results</h2>
+            
+            <!-- Last Race Results (US GP) -->
+            <div class="bg-gray-800 rounded-xl p-6 shadow-2xl border border-f1-red/50 mb-10">
+                <h3 class="text-3xl font-bold text-white mb-6 border-b border-gray-600 pb-3">Race 19: United States Grand Prix 2025 - Results</h3>
+                <div id="usgp-results-table">
+                    <!-- US GP Results will be dynamically injected here -->
+                </div>
+            </div>
+
+            <!-- Remaining Calendar -->
+            <div class="bg-gray-800 rounded-xl p-6 shadow-2xl border border-gray-700">
+                <h3 class="text-3xl font-bold text-white mb-6 border-b border-gray-600 pb-3">Remaining 2025 Calendar</h3>
+                <div id="remaining-calendar-table">
+                    <!-- Calendar will be dynamically injected here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="text-center py-10 border-t border-gray-700">
+            <h2 class="text-3xl font-bold text-white mb-4">Get In Touch</h2>
+            <p class="text-lg text-gray-400">Have questions, feedback, or want to contribute? We'd love to hear from you!</p>
+            <p class="text-3xl font-extrabold text-f1-red mt-4">
+                ffans7329@gmail.com
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-f1-dark text-center py-6 border-t border-f1-red">
+        <p class="text-sm text-gray-500">&copy; 2025 Apex F1 Fan Hub. All rights reserved. Data simulated for 2025 season based on public information.</p>
+    </footer>
+
+    <!-- JavaScript for Data & Interactivity -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const NEXT_RACE_DATE = new Date('October 26, 2025 15:00:00 UTC-5').getTime(); // Mexico City GP, Sunday Race Start
+            const teams = [
+                {
+                    name: 'McLaren', color: '#FF8000', drivers: ['Lando Norris', 'Oscar Piastri'],
+                    history: 'Founded by Bruce McLaren in 1963, McLaren is one of the most successful teams in F1 history, known for its iconic Papaya livery. The team won its first constructors\' title in 1974. The 2025 season sees them defending their Constructors\' title, with the all-star pairing of Norris and Piastri locked in an intense fight for the Drivers\' title.'
+                },
+                {
+                    name: 'Mercedes', color: '#00D2BE', drivers: ['George Russell', 'Kimi Antonelli'],
+                    history: 'A dominant force in the hybrid era (2014-2021), Mercedes-AMG PETRONAS F1 Team is based in Brackley, UK. Following the shock departure of Lewis Hamilton, the 2025 season marks a new era with George Russell stepping up as team leader alongside highly-rated rookie Kimi Antonelli, looking to return to title contention after several years of development.'
+                },
+                {
+                    name: 'Ferrari', color: '#E10022', drivers: ['Charles Leclerc', 'Lewis Hamilton'],
+                    history: 'The most historic and recognized team in F1, Scuderia Ferrari has competed since the first F1 World Championship in 1950. Their 2025 line-up is historic, pairing the young talent Charles Leclerc with seven-time World Champion Lewis Hamilton in a bid to reclaim the top spot, stirring intense global fan interest.'
+                },
+                {
+                    name: 'Red Bull Racing', color: '#0600EF', drivers: ['Max Verstappen', 'Yuki Tsunoda'],
+                    history: 'Entering F1 in 2005, Red Bull rapidly ascended, securing multiple titles with Sebastian Vettel and Max Verstappen. The 2025 season sees four-time champion Max Verstappen in a desperate late-season charge, partnered by Yuki Tsunoda, as they battle to overcome the strong challenge from McLaren.'
+                },
+                {
+                    name: 'Williams', color: '#005A99', drivers: ['Alex Albon', 'Carlos Sainz'],
+                    history: 'One of the true giants of F1, Williams Racing has a storied history dating back to 1977. The team secured a major coup for the 2025 season by signing the highly sought-after Carlos Sainz to partner the established Alex Albon, signaling a strong ambition for a return to the midfield elite.'
+                },
+                {
+                    name: 'Racing Bulls', color: '#4D7ED6', drivers: ['Liam Lawson', 'Isack Hadjar'],
+                    history: 'Formerly AlphaTauri and Toro Rosso, this sister team of Red Bull serves as a proving ground for their talent. The 2025 season features a completely new line-up with New Zealander Liam Lawson and Frenchman Isack Hadjar, both focused on proving themselves worthy of a future Red Bull seat.'
+                },
+                {
+                    name: 'Aston Martin', color: '#006F62', drivers: ['Fernando Alonso', 'Lance Stroll'],
+                    history: 'Rebranded from Racing Point in 2021, the team represents the iconic British marque. They retained two-time champion Fernando Alonso for 2025, alongside Lance Stroll, aiming to capitalize on their strong development program and return to the podium-challenging form seen in 2023.'
+                },
+                {
+                    name: 'Kick Sauber', color: '#52E052', drivers: ['Nico Hülkenberg', 'Gabriel Bortoleto'],
+                    history: 'Operating as Kick Sauber before transitioning to the Audi F1 factory team in 2026, the team focused on building momentum. They brought in veteran Nico Hülkenberg and paired him with highly-touted Brazilian rookie Gabriel Bortoleto, signaling a strong commitment to their future vision.'
+                },
+                {
+                    name: 'Haas', color: '#FFFFFF', drivers: ['Esteban Ocon', 'Oliver Bearman'],
+                    history: 'The youngest team on the grid, Haas F1 Team debuted in 2016. For 2025, they have an entirely new, ambitious line-up: experienced race winner Esteban Ocon and British Ferrari protégé Oliver Bearman, aiming for consistency and significant midfield points finishes.'
+                },
+                {
+                    name: 'Alpine', color: '#0090FF', drivers: ['Pierre Gasly', 'Franco Colapinto'],
+                    history: 'Representing the French car manufacturer Renault, Alpine is focused on establishing itself as a top-tier manufacturer team. The 2025 season sees Pierre Gasly lead the charge alongside rookie Franco Colapinto, continuing their journey to regular podium contention.'
+                }
+            ];
+
+            const driversStandings = [
+                { pos: 1, driver: 'Oscar Piastri', team: 'McLaren', pts: 346, code: 'PIA' },
+                { pos: 2, driver: 'Lando Norris', team: 'McLaren', pts: 332, code: 'NOR' },
+                { pos: 3, driver: 'Max Verstappen', team: 'Red Bull', pts: 306, code: 'VER' },
+                { pos: 4, driver: 'George Russell', team: 'Mercedes', pts: 252, code: 'RUS' },
+                { pos: 5, driver: 'Charles Leclerc', team: 'Ferrari', pts: 192, code: 'LEC' },
+                { pos: 6, driver: 'Lewis Hamilton', team: 'Ferrari', pts: 142, code: 'HAM' },
+                { pos: 7, driver: 'Kimi Antonelli', team: 'Mercedes', pts: 89, code: 'ANT' },
+                { pos: 8, driver: 'Alex Albon', team: 'Williams', pts: 73, code: 'ALB' },
+                { pos: 9, driver: 'Nico Hülkenberg', team: 'Kick Sauber', pts: 41, code: 'HUL' },
+                { pos: 10, driver: 'Isack Hadjar', team: 'Racing Bulls', pts: 39, code: 'HAD' },
+                { pos: 11, driver: 'Carlos Sainz', team: 'Williams', pts: 38, code: 'SAI' },
+                { pos: 12, driver: 'Fernando Alonso', team: 'Aston Martin', pts: 37, code: 'ALO' },
+                { pos: 13, driver: 'Lance Stroll', team: 'Aston Martin', pts: 32, code: 'STR' },
+                { pos: 14, driver: 'Liam Lawson', team: 'Racing Bulls', pts: 30, code: 'LAW' },
+                { pos: 15, driver: 'Esteban Ocon', team: 'Haas', pts: 28, code: 'OCO' },
+                { pos: 16, driver: 'Yuki Tsunoda', team: 'Red Bull', pts: 28, code: 'TSU' },
+                { pos: 17, driver: 'Pierre Gasly', team: 'Alpine', pts: 20, code: 'GAS' },
+                { pos: 18, driver: 'Oliver Bearman', team: 'Haas', pts: 20, code: 'BEA' },
+                { pos: 19, driver: 'Gabriel Bortoleto', team: 'Kick Sauber', pts: 18, code: 'BOR' },
+                { pos: 20, driver: 'Franco Colapinto', team: 'Alpine', pts: 0, code: 'COL' }
+            ];
+
+            const constructorsStandings = [
+                { pos: 1, team: 'McLaren', pts: 678, color: '#FF8000' },
+                { pos: 2, team: 'Mercedes', pts: 341, color: '#00D2BE' },
+                { pos: 3, team: 'Ferrari', pts: 334, color: '#E10022' },
+                { pos: 4, team: 'Red Bull Racing', pts: 331, color: '#0600EF' },
+                { pos: 5, team: 'Williams', pts: 111, color: '#005A99' },
+                { pos: 6, team: 'Racing Bulls', pts: 72, color: '#4D7ED6' },
+                { pos: 7, team: 'Aston Martin', pts: 69, color: '#006F62' },
+                { pos: 8, team: 'Kick Sauber', pts: 59, color: '#52E052' },
+                { pos: 9, team: 'Haas', pts: 48, color: '#FFFFFF' },
+                { pos: 10, team: 'Alpine', pts: 20, color: '#0090FF' }
+            ];
+            
+            const newsArticles = [
+                {
+                    title: "Verstappen Closes Gap to 40 Points: The Title Race is ON!",
+                    summary: "Max Verstappen's commanding win in Austin has shattered the tranquility at McLaren, slicing Oscar Piastri's championship lead to just 40 points with five races remaining. Lando Norris, finishing second, is now only 14 points behind his teammate, setting up a ferocious three-way battle for the Drivers' crown. Verstappen stated post-race that Red Bull needs to be 'perfect till the end,' but his recent dominant form suggests the momentum has decisively shifted.",
+                    category: "Analysis"
+                },
+                {
+                    title: "McLaren's Internal Pressure Mounts After Sprint Chaos",
+                    summary: "The on-track incident between Piastri and Norris during the US GP Sprint has highlighted the palpable tension within the McLaren camp. The collision, which was sparked by contact with Hülkenberg, led to a double DNF, costing the team crucial points and adding fuel to speculation about team management’s handling of their title fight. Team Principal Andrea Stella stressed the need for 'normal racing,' but the incident comes just weeks after a controversial move by Norris in Singapore.",
+                    category: "Paddock"
+                },
+                {
+                    title: "Leclerc and Hamilton Show Ferrari's Resurgence in Texas",
+                    summary: "Despite not clinching a win, Ferrari's Charles Leclerc and Lewis Hamilton secured valuable P3 and P4 finishes, respectively, at COTA. The performance demonstrated improved race pace for the Scuderia, a vital lift amid persistent, unfounded rumors and speculation surrounding Team Principal Fred Vasseur’s future. Leclerc praised the team's ability to remain focused, proving that the foundation for a strong end to the 2025 season is firmly in place as they look towards the regulation changes of 2026.",
+                    category: "Team Report"
+                },
+            ];
+
+            const usgpResults = [
+                { pos: 1, driver: 'Max Verstappen', team: 'Red Bull Racing', time: '1:34:00.161' },
+                { pos: 2, driver: 'Lando Norris', team: 'McLaren', time: '+7.959' },
+                { pos: 3, driver: 'Charles Leclerc', team: 'Ferrari', time: '+15.373' },
+                { pos: 4, driver: 'Lewis Hamilton', team: 'Ferrari', time: '+16.102' },
+                { pos: 5, driver: 'Oscar Piastri', team: 'McLaren', time: '+22.540' },
+                { pos: 6, driver: 'George Russell', team: 'Mercedes', time: '+24.119' },
+                { pos: 7, driver: 'Yuki Tsunoda', team: 'Red Bull Racing', time: '+35.788' },
+                { pos: 8, driver: 'Oliver Bearman', team: 'Haas', time: '+40.230' },
+                { pos: 9, driver: 'Nico Hülkenberg', team: 'Kick Sauber', time: '+45.891' },
+                { pos: 10, driver: 'Fernando Alonso', team: 'Aston Martin', time: '+46.505' },
+                // ... rest of the field abbreviated for space, showing top 10
+            ];
+
+            const remainingCalendar = [
+                { round: 20, gp: 'Mexico City GP', track: 'Autódromo Hermanos Rodríguez', date: 'Oct 24 - 26' },
+                { round: 21, gp: 'São Paulo GP', track: 'Interlagos', date: 'Nov 7 - 9' },
+                { round: 22, gp: 'Las Vegas GP', track: 'Las Vegas Street Circuit', date: 'Nov 20 - 22' },
+                { round: 23, gp: 'Qatar GP', track: 'Lusail International Circuit', date: 'Nov 28 - 30' },
+                { round: 24, gp: 'Abu Dhabi GP', track: 'Yas Marina Circuit', date: 'Dec 5 - 7' }
+            ];
+
+            // Helper function to get team color for styling
+            const getTeamColor = (teamName) => {
+                const team = teams.find(t => t.name === teamName || t.name.includes(teamName));
+                return team ? team.color : '#6b7280'; // Default gray
+            };
+
+            // 1. Countdown Timer Logic
+            const updateCountdown = () => {
+                const now = new Date().getTime();
+                const distance = NEXT_RACE_DATE - now;
+
+                if (distance < 0) {
+                    document.getElementById('countdown').innerHTML = `<p class="text-3xl text-white font-bold">The race weekend is underway!</p>`;
+                    clearInterval(countdownInterval);
+                    return;
+                }
+
+                const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById('days').textContent = d.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = h.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = m.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = s.toString().padStart(2, '0');
+            };
+
+            updateCountdown();
+            const countdownInterval = setInterval(updateCountdown, 1000);
+
+            // 2. Render News Articles
+            const newsContainer = document.getElementById('news-container');
+            newsArticles.forEach(article => {
+                const html = `
+                    <div class="news-card-hover bg-gray-800 rounded-xl p-6 shadow-xl flex flex-col justify-between border-t-4 border-f1-red/80 cursor-pointer">
+                        <div>
+                            <span class="text-xs font-semibold uppercase px-3 py-1 bg-gray-700 text-gray-300 rounded-full mb-3 inline-block">${article.category}</span>
+                            <h3 class="text-2xl font-bold text-white mb-3">${article.title}</h3>
+                            <p class="text-gray-400 text-base leading-relaxed">${article.summary}</p>
+                        </div>
+                    </div>
+                `;
+                newsContainer.insertAdjacentHTML('beforeend', html);
+            });
+
+            // 3. Render Standings
+            const renderStandingsTable = (data, containerId, isDriver) => {
+                const container = document.getElementById(containerId);
+                const tableClass = "min-w-full divide-y divide-gray-700";
+                const headerClass = "px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider";
+                const rowClass = "hover:bg-gray-700/50 transition duration-150";
+                const posClass = "px-4 py-3 whitespace-nowrap text-sm font-medium text-f1-red";
+                const cellClass = "px-4 py-3 whitespace-nowrap text-sm text-gray-300";
+
+                let html = `<table class="${tableClass}"><thead><tr>`;
+                
+                // Headers
+                html += `<th class="${headerClass}">Pos</th>`;
+                if (isDriver) {
+                    html += `<th class="${headerClass}">Driver</th><th class="${headerClass}">Team</th>`;
+                } else {
+                    html += `<th class="${headerClass}">Team</th>`;
+                }
+                html += `<th class="${headerClass} text-right">Points</th></tr></thead><tbody class="divide-y divide-gray-800">`;
+
+                // Rows
+                data.forEach(item => {
+                    html += `<tr class="${rowClass}">`;
+                    html += `<td class="${posClass}">${item.pos}</td>`;
+                    
+                    if (isDriver) {
+                        // Driver Row
+                        const teamColor = getTeamColor(item.team);
+                        html += `<td class="${cellClass}">
+                                    <div class="flex items-center">
+                                        <div class="w-1.5 h-6 rounded-r-md mr-3" style="background-color: ${teamColor};"></div>
+                                        <span class="font-semibold text-white">${item.driver}</span>
+                                    </div>
+                                </td>`;
+                        html += `<td class="${cellClass} text-gray-400">${item.team}</td>`;
+                    } else {
+                        // Constructor Row
+                         const teamColor = item.color;
+                        html += `<td class="${cellClass}">
+                                    <div class="flex items-center">
+                                        <div class="w-1.5 h-6 rounded-r-md mr-3" style="background-color: ${teamColor};"></div>
+                                        <span class="font-semibold text-white">${item.team}</span>
+                                    </div>
+                                </td>`;
+                    }
+                    
+                    html += `<td class="${cellClass} text-right font-bold text-white">${item.pts}</td>`;
+                    html += `</tr>`;
+                });
+
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+            };
+
+            renderStandingsTable(driversStandings, 'drivers-standings-table', true);
+            renderStandingsTable(constructorsStandings, 'constructors-standings-table', false);
+
+            // 4. Render US GP Results Table
+            const renderUSGPResults = () => {
+                const container = document.getElementById('usgp-results-table');
+                let html = `<table class="min-w-full divide-y divide-gray-700"><thead><tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Pos</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Driver</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Team</th>
+                    <th class="px-4 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Time/Gap</th>
+                    </tr></thead><tbody class="divide-y divide-gray-800">`;
+
+                usgpResults.forEach(result => {
+                    const teamColor = getTeamColor(result.team);
+                    html += `<tr class="hover:bg-gray-700/50 transition duration-150">
+                        <td class="px-4 py-3 whitespace-nowrap text-sm font-medium text-f1-red">${result.pos}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-white">
+                            <div class="flex items-center">
+                                <div class="w-1.5 h-6 rounded-r-md mr-3" style="background-color: ${teamColor};"></div>
+                                <span class="font-semibold">${result.driver}</span>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-400">${result.team}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-right text-sm font-bold text-gray-300">${result.time}</td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+            };
+            renderUSGPResults();
+
+            // 5. Render Remaining Calendar
+            const renderCalendar = () => {
+                const container = document.getElementById('remaining-calendar-table');
+                let html = `<table class="min-w-full divide-y divide-gray-700"><thead><tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Round</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Grand Prix</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider">Track</th>
+                    <th class="px-4 py-3 text-right text-xs font-medium text-gray-400 uppercase tracking-wider">Date</th>
+                    </tr></thead><tbody class="divide-y divide-gray-800">`;
+
+                remainingCalendar.forEach(race => {
+                    html += `<tr class="hover:bg-gray-700/50 transition duration-150 ${race.round === 20 ? 'bg-f1-red/10 border-l-4 border-f1-red' : ''}">
+                        <td class="px-4 py-3 whitespace-nowrap text-sm font-medium ${race.round === 20 ? 'text-f1-red' : 'text-gray-300'}">${race.round}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm font-semibold text-white">${race.gp} ${race.round === 20 ? '<span class="text-xs text-f1-red">(NEXT)</span>' : ''}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-sm text-gray-400">${race.track}</td>
+                        <td class="px-4 py-3 whitespace-nowrap text-right text-sm text-gray-300">${race.date}</td>
+                    </tr>`;
+                });
+                html += `</tbody></table>`;
+                container.innerHTML = html;
+            };
+            renderCalendar();
+
+            // 6. Render Team Cards and Handle Interaction
+            const teamsContainer = document.getElementById('teams-container');
+            teams.forEach((team, index) => {
+                const driverList = team.drivers.map(d => `<li class="text-gray-300">${d}</li>`).join('');
+                const teamCard = document.createElement('div');
+                teamCard.className = `team-card bg-gray-800 rounded-xl shadow-xl border-t-4 p-6 cursor-pointer`;
+                teamCard.style.borderColor = team.color;
+                teamCard.innerHTML = `
+                    <h3 class="text-2xl font-extrabold text-white mb-2">${team.name}</h3>
+                    <div class="flex items-center text-sm font-medium mb-4">
+                        <div class="w-8 h-2 mr-2 rounded" style="background-color: ${team.color};"></div>
+                        <span class="text-gray-400">${team.drivers.length} Drivers</span>
+                    </div>
+                    <div id="details-${index}" class="details-enter">
+                        <p class="text-gray-400 italic mb-4 text-sm">${team.history}</p>
+                        <h4 class="text-lg font-semibold text-white mb-2">2025 Line-up:</h4>
+                        <ul class="list-disc list-inside space-y-1 text-sm">
+                            ${driverList}
+                        </ul>
+                    </div>
+                `;
+                teamCard.addEventListener('click', () => {
+                    const details = document.getElementById(`details-${index}`);
+                    const isActive = details.classList.contains('active');
+                    
+                    // Collapse all open details first
+                    document.querySelectorAll('.details-enter.active').forEach(d => {
+                        if (d !== details) {
+                            d.classList.remove('active');
+                            d.parentElement.querySelector('h3').classList.remove('text-f1-red');
+                        }
+                    });
+
+                    // Toggle current details
+                    details.classList.toggle('active');
+                    teamCard.querySelector('h3').classList.toggle('text-f1-red');
+                });
+
+                teamsContainer.appendChild(teamCard);
+            });
+            
+            // Utility classes for readability
+            const style = document.createElement('style');
+            style.innerHTML = `
+                .nav-link {
+                    @apply px-3 py-2 text-sm font-medium text-gray-300 rounded-lg hover:bg-f1-red hover:text-white transition duration-200;
+                }
+                .section-title {
+                    @apply text-4xl md:text-5xl font-extrabold mb-4 border-b-2 border-f1-red/50 pb-2 inline-block;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
